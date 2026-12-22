@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>currysary</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="lockScreen">
+    <div class="lock-question">非常用カレーを残したら？</div>
+    <input type="text" id="passInput" class="lock-input" placeholder="合言葉を入力">
+    <button class="lock-btn" onclick="checkPass()">入室</button>
+    <div class="lock-error" id="lockError"></div>
+  </div>
+
+  <header>
+    <div class="logo-area">
+      <img src="sauru1.png" alt="sauru" class="logo-img">
+      <span>currysary</span>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <nav class="nav-menu" id="navMenu">
+    <div class="menu-label">カテゴリー</div>
+    <a href="#ai-music" onclick="toggleMenu()">新着AI楽曲</a>
+    <a href="#youtube" onclick="toggleMenu()">新着YouTube</a>
+    <a href="#gallery" onclick="toggleMenu()">ギャラリー</a>
+    <a href="#about" onclick="toggleMenu()">サイトの紹介</a>
+
+    <div class="menu-label">タグ検索</div>
+    <div class="tag-list">
+      <button class="tag-btn active" onclick="filterByTag('all', this)">すべて</button>
+      <button class="tag-btn" onclick="filterByTag('AI楽曲', this)">#AI楽曲</button>
+      <button class="tag-btn" onclick="filterByTag('名言集', this)">#名言集</button>
+      <button class="tag-btn" onclick="filterByTag('神回', this)">#神回</button>
+      <button class="tag-btn" onclick="filterFavorites(this)">♡ お気に入り</button>
+    </div>
+
+    <div class="menu-label">メニュー機能</div>
+    <button class="menu-btn-item" onclick="pickRandom()">ランダム再生</button>
+    <button class="menu-btn-item" onclick="openWiki()">内輪Wiki（用語辞典）</button>
+  </nav>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" class="search-box" placeholder="検索 | ここに入力" onkeyup="filterMedia()">
+  </div>
+
+  <main>
+    <div class="section-header" id="ai-music">
+      <h2 class="section-title">新着AI楽曲</h2>
+      <span class="swipe-hint">横にスライド →</span>
+    </div>
+    <div class="media-slider" id="musicList"></div>
+
+    <div class="section-header" id="youtube">
+      <h2 class="section-title">新着YouTube</h2>
+      <span class="swipe-hint">横にスライド →</span>
+    </div>
+    <div class="media-slider" id="youtubeList"></div>
+
+    <div class="section-header" id="gallery">
+      <h2 class="section-title">ギャラリー</h2>
+      <span class="swipe-hint">横にスライド →</span>
+    </div>
+    <div class="media-slider" id="galleryList"></div>
+
+    <section class="about-section" id="about">
+      <div class="about-badge">サイトの紹介</div>
+      <p class="about-text">
+        内輪ネタのまとめサイト。<br>
+        LINEだと保存期間があるので<br>
+        ここにアーカイブする。
+      </p>
+    </section>
+  </main>
+
+  <div class="modal" id="wikiModal">
+    <div class="modal-content">
+      <h3 style="margin-bottom:12px;">内輪Wiki（用語辞典）</h3>
+      <div id="wikiList"></div>
+      <button class="modal-close" onclick="closeWiki()">閉じる</button>
+    </div>
+  </div>
+
+  <div class="modal" id="imgModal" onclick="this.style.display='none'">
+    <img id="zoomedImg" style="max-width:95%; max-height:90vh; border-radius:8px;">
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
